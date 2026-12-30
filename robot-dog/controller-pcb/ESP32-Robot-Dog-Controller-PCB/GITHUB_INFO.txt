@@ -1,0 +1,8 @@
+Repository name:
+ESP32-Robot-Dog-Controller-PCB
+
+GitHub description:
+Double-layer PCB controller for a robotic dog using ESP32, with four servo outputs, sensor interface, and organized power distribution.
+
+Suggested topics:
+esp32, pcb, kicad, robotics, robot-dog, quadruped, servo, embedded-systems

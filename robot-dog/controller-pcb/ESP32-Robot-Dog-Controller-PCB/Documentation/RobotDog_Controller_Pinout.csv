@@ -1,0 +1,19 @@
+Connector,Pin,Signal,ESP32 GPIO / Rail
+J1 Servo1,1,S,GPIO18
+J1 Servo1,2,5V,+5V rail
+J1 Servo1,3,G,GND
+J2 Servo2,1,S,GPIO19
+J2 Servo2,2,5V,+5V rail
+J2 Servo2,3,G,GND
+J3 Servo3,1,S,GPIO25
+J3 Servo3,2,5V,+5V rail
+J3 Servo3,3,G,GND
+J4 Servo4,1,S,GPIO26
+J4 Servo4,2,5V,+5V rail
+J4 Servo4,3,G,GND
+J5 Battery,1,+5V,Regulated +5V input
+J5 Battery,2,GND,GND
+J6 Sensor,1,3V3,ESP32 3.3V
+J6 Sensor,2,GND,GND
+J6 Sensor,3,SDA,GPIO21
+J6 Sensor,4,SCL,GPIO22

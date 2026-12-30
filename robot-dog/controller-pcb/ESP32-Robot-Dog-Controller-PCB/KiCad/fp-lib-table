@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "RobotDog")(type "KiCad")(uri "${KIPRJMOD}/RobotDog.pretty")(options "")(descr "Local Robot Dog Controller footprints"))
+)

@@ -1,0 +1,3 @@
+Open RobotDog_Controller.kicad_pcb from this folder.
+Keep fp-lib-table and the RobotDog.pretty folder beside the PCB file.
+Press B to refill zones, then run Inspect > Design Rules Checker.

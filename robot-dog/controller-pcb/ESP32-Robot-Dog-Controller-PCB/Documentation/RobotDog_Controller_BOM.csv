@@ -1,0 +1,8 @@
+Reference,Quantity,Component,Notes
+U1,1,ESP32 DevKit V1 30-pin,Main controller module
+J1-J4,4,1x3 2.54mm male header,Servo ports S/5V/GND
+J5,1,1x2 2.54mm or screw terminal,Regulated 5V battery input
+J6,1,1x4 2.54mm male header,I2C sensor port 3V3/GND/SDA/SCL
+C1,1,1000uF electrolytic capacitor,Servo rail bulk capacitor
+H1-H4,4,3.2mm mounting hole,Mechanical mounting
+PCB,1,2-layer FR-4 1.6mm,Approx. 90mm x 65mm

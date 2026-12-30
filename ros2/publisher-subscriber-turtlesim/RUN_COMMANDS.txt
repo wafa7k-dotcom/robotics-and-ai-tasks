@@ -1,0 +1,16 @@
+ROS 2 Humble - Run Commands
+
+Source ROS in every new terminal:
+source /opt/ros/humble/setup.bash
+
+Publisher:
+python3 publisher.py
+
+Subscriber (in another terminal):
+python3 subscriber.py
+
+TurtleSim:
+ros2 run turtlesim turtlesim_node
+
+Turtle square controller (in another terminal):
+python3 turtle_square.py

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة تحكم الروبوت</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy-deep:   #0B1220;
+    --navy-panel:  #131B2E;
+    --navy-line:   #223049;
+    --gold:        #D4AF37;
+    --teal:        #2DD4BF;
+    --text-main:   #E8EAF0;
+    --text-mute:   #8A93A8;
+    --danger:      #E85D4C;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 50% 0%, #17233b 0%, var(--navy-deep) 55%);
+    color: var(--text-main);
+    font-family: 'Cairo', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 16px 60px;
+  }
+
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--teal);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  h1 {
+    font-size: 26px;
+    font-weight: 900;
+    margin: 0 0 34px;
+    color: var(--text-main);
+  }
+
+  h1 span { color: var(--gold); }
+
+  .pad-frame {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 40%, #182742 0%, var(--navy-panel) 70%);
+    border: 1px solid var(--navy-line);
+    box-shadow:
+      0 0 0 1px rgba(212,175,55,0.05),
+      0 20px 60px -20px rgba(0,0,0,0.7),
+      inset 0 0 40px rgba(45,212,191,0.04);
+    margin-bottom: 30px;
+  }
+
+  .pad-frame::before {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    border-radius: 50%;
+    border: 1px dashed var(--navy-line);
+  }
+
+  .dir-btn {
+    position: absolute;
+    width: 78px;
+    height: 78px;
+    border-radius: 16px;
+    border: 1px solid var(--navy-line);
+    background: linear-gradient(160deg, #1a2540, #0f1728);
+    color: var(--text-mute);
+    font-size: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.18s ease;
+  }
+
+  .dir-btn:hover {
+    color: var(--teal);
+    border-color: var(--teal);
+    box-shadow: 0 0 16px -2px rgba(45,212,191,0.5);
+  }
+
+  .dir-btn:active { transform: scale(0.96); }
+
+  .dir-btn.forward  { top: 6px;   left: 50%; transform: translateX(-50%); }
+  .dir-btn.backward { bottom: 6px; left: 50%; transform: translateX(-50%); }
+  .dir-btn.left     { left: 6px;  top: 50%; transform: translateY(-50%); }
+  .dir-btn.right    { right: 6px; top: 50%; transform: translateY(-50%); }
+
+  .stop-btn {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    border: 2px solid var(--danger);
+    background: radial-gradient(circle at 35% 30%, #3a1a16, #1a0e0c);
+    color: var(--danger);
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.18s ease;
+  }
+
+  .stop-btn:hover {
+    box-shadow: 0 0 22px -2px rgba(232,93,76,0.6);
+    background: radial-gradient(circle at 35% 30%, #4a201a, #1a0e0c);
+  }
+
+  .stop-btn:active { transform: translate(-50%, -50%) scale(0.95); }
+
+  .console {
+    width: 100%;
+    max-width: 340px;
+    background: var(--navy-panel);
+    border: 1px solid var(--navy-line);
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    color: var(--text-mute);
+    margin-bottom: 34px;
+    direction: ltr;
+    text-align: left;
+  }
+
+  .console .row { display: flex; justify-content: space-between; padding: 3px 0; }
+  .console .row b { color: var(--teal); font-weight: 500; }
+  .console .label { color: #5c6684; }
+
+  .voice-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .voice-label {
+    font-size: 13px;
+    color: var(--text-mute);
+    margin-bottom: 14px;
+  }
+
+  #micBtn {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: 1px solid var(--navy-line);
+    background: var(--navy-panel);
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--text-main);
+    transition: 0.2s ease;
+  }
+
+  #micBtn:hover { border-color: var(--gold); }
+
+  #micBtn.listening {
+    border-color: var(--danger);
+    box-shadow: 0 0 0 0 rgba(232,93,76,0.5);
+    animation: pulse 1.4s infinite;
+  }
+
+  @keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(232,93,76,0.45); }
+    70%  { box-shadow: 0 0 0 18px rgba(232,93,76,0); }
+    100% { box-shadow: 0 0 0 0 rgba(232,93,76,0); }
+  }
+
+  #voiceText {
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--text-main);
+    min-height: 20px;
+    text-align: center;
+    max-width: 300px;
+  }
+
+  #voiceStatus {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--text-mute);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #micBtn.listening { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="eyebrow">ROBOT / CONTROL UNIT</div>
+  <h1>لوحة تحكم <span>الروبوت</span></h1>
+
+  <div class="pad-frame">
+    <button class="dir-btn forward"  onclick="sendCommand('forward')"  title="أمام">▲</button>
+    <button class="dir-btn left"     onclick="sendCommand('left')"     title="يسار">◀</button>
+    <button class="dir-btn right"    onclick="sendCommand('right')"    title="يمين">▶</button>
+    <button class="dir-btn backward" onclick="sendCommand('backward')" title="خلف">▼</button>
+    <button class="stop-btn"         onclick="sendCommand('stop')">STOP</button>
+  </div>
+
+  <div class="console">
+    <div class="row"><span class="label">LAST_CMD</span><b id="cLastCmd">—</b></div>
+    <div class="row"><span class="label">SOURCE</span><b id="cSource">—</b></div>
+    <div class="row"><span class="label">TIME</span><b id="cTime">—</b></div>
+    <div class="row"><span class="label">LINK</span><b id="cLink">جاهز</b></div>
+  </div>
+
+  <div class="voice-section">
+    <div class="voice-label">تحكم صوتي</div>
+    <button id="micBtn" onclick="toggleListening()">🎤</button>
+    <div id="voiceText"></div>
+    <div id="voiceStatus">اضغطي المايك وتكلمي</div>
+  </div>
+
+  <script>
+    function sendCommand(cmd, source = 'button', voiceText = null) {
+      document.getElementById('cLink').innerText = 'جاري الإرسال...';
+
+      const body = new URLSearchParams({ command: cmd, source: source });
+      if (voiceText) body.append('voice_text', voiceText);
+
+      return fetch('update_command.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: body.toString()
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.status === 'success') {
+          document.getElementById('cLastCmd').innerText = data.button + ' → "' + data.stored_as + '"';
+          document.getElementById('cSource').innerText = data.source;
+          document.getElementById('cTime').innerText = new Date().toLocaleTimeString('en-GB');
+          document.getElementById('cLink').innerText = 'تم التحديث';
+        } else {
+          document.getElementById('cLink').innerText = 'خطأ: ' + data.message;
+        }
+        return data;
+      })
+      .catch(() => {
+        document.getElementById('cLink').innerText = 'فشل الاتصال بالسيرفر';
+      });
+    }
+
+    const keywordMap = {
+      forward:  ["امام", "قدام", "تقدم", "امشي"],
+      backward: ["خلف", "وراء", "رجوع", "تراجع", "ارجع"],
+      left:     ["يسار", "شمال"],
+      right:    ["يمين"],
+      stop:     ["قف", "توقف", "وقف", "استوب"]
+    };
+
+    function matchCommand(text) {
+      const clean = text.trim();
+      for (const [cmd, keywords] of Object.entries(keywordMap)) {
+        if (keywords.some(k => clean.includes(k))) return cmd;
+      }
+      return null;
+    }
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition = null;
+    let listening = false;
+
+    if (SpeechRecognition) {
+      recognition = new SpeechRecognition();
+      recognition.lang = 'ar-SA';
+      recognition.continuous = false;
+      recognition.interimResults = false;
+
+      recognition.onresult = function (event) {
+        const said = event.results[0][0].transcript;
+        document.getElementById('voiceText').innerText = 'سمعت: "' + said + '"';
+
+        const cmd = matchCommand(said);
+        if (cmd) {
+          document.getElementById('voiceStatus').innerText = 'تم التعرف على أمر: ' + cmd;
+          sendCommand(cmd, 'voice', said);
+        } else {
+          document.getElementById('voiceStatus').innerText = 'لم يتم التعرف على أمر معروف';
+        }
+      };
+
+      recognition.onerror = function (event) {
+        document.getElementById('voiceStatus').innerText = 'خطأ بالتعرف: ' + event.error;
+        setListening(false);
+      };
+
+      recognition.onend = function () {
+        setListening(false);
+      };
+    } else {
+      document.getElementById('voiceStatus').innerText = 'المتصفح لا يدعم التعرف على الصوت (جربي Chrome)';
+      document.getElementById('micBtn').disabled = true;
+    }
+
+    function setListening(state) {
+      listening = state;
+      const btn = document.getElementById('micBtn');
+      if (state) {
+        btn.classList.add('listening');
+        document.getElementById('voiceStatus').innerText = 'يستمع...';
+      } else {
+        btn.classList.remove('listening');
+      }
+    }
+
+    function toggleListening() {
+      if (!recognition) return;
+      if (listening) {
+        recognition.stop();
+      } else {
+        document.getElementById('voiceText').innerText = '';
+        setListening(true);
+        recognition.start();
+      }
+    }
+  </script>
+
+</body>
+</html>
